@@ -19,6 +19,17 @@ keywords:
   - "decision boundaries"
   - "reproducible research"
 abstract: "To estimate a known real quadratic form on the Euclidean unit ball, we can design a separate set of linear measurements for each budget or commit to one ordered list and use its prefixes. We determine the sharp worst-case ratio between these two strategies in each finite dimension. Both allow the optimal decoder at every budget. A discounted priority rule constructs a list of eigenvectors. A two-budget obstruction proves the matching lower bound against arbitrary real rotations. On individual forms, rotations first help in dimension four. We compute an exact example, characterize compatibility at two budgets, and transfer the ratio to local binary decisions."
+doi: "10.5281/zenodo.25762102"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25762102"
+    description: "Version DOI for release v1.0.0 on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25762101"
+    description: "Concept DOI representing all versions on Zenodo"
+  - type: url
+    value: "https://zenodo.org/records/25762102"
+    description: "Zenodo record for release v1.0.0"
 preferred-citation:
   type: "unpublished"
   authors:
@@ -31,7 +42,8 @@ preferred-citation:
   version: "1.0.0"
   license: "CC-BY-4.0"
   notes: "Preprint, version 1.0.0, 29 December 2026."
-  url: "https://github.com/gabrielguimaraessani/nested-measurements/tree/v1.0.0"
+  url: "https://doi.org/10.5281/zenodo.25762102"
+  doi: "10.5281/zenodo.25762102"
 references:
   - type: "unpublished"
     authors:

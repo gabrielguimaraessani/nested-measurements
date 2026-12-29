@@ -6,6 +6,12 @@
 
 **Repository:** [https://github.com/gabrielguimaraessani/nested-measurements](https://github.com/gabrielguimaraessani/nested-measurements)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25762102.svg)](https://doi.org/10.5281/zenodo.25762102)
+
+- **Version DOI (v1.0.0):** [10.5281/zenodo.25762102](https://doi.org/10.5281/zenodo.25762102)
+- **Concept DOI (all versions):** [10.5281/zenodo.25762101](https://doi.org/10.5281/zenodo.25762101)
+- **Zenodo record:** [https://zenodo.org/records/25762102](https://zenodo.org/records/25762102)
+
 Read [the manuscript](main.pdf) or [its LaTeX source](main.tex). This standalone preprint follows [Decision boundaries under linear compression](https://doi.org/10.5281/zenodo.25728913), version 1.0.0.
 
 ## Abstract
