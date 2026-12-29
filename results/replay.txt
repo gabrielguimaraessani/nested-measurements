@@ -1,0 +1,30 @@
+Candidate digest matched.
+Verified 100
+Verified 200
+Verified 300
+Verified 400
+Centers checked 478
+Compared 478 rows and all 17 shared columns.
+100 Counter({('adjacent', 0): 87, ('adjacent', 2): 12, ('adjacent', 4): 1})
+200 Counter({('adjacent', 0): 159, ('adjacent', 2): 36, ('adjacent', 4): 5})
+300 Counter({('adjacent', 0): 242, ('adjacent', 2): 53, ('adjacent', 4): 5})
+400 Counter({('adjacent', 0): 321, ('adjacent', 2): 70, ('adjacent', 4): 9})
+478 Counter({('adjacent', 0): 386, ('adjacent', 2): 80, ('adjacent', 4): 12})
+Thresholds recomputed 55951
+Spectra 48619 prefix tests 884882 diagonal pencils 142505
+Four-dimensional and five-dimensional examples passed.
+lower 1.011576651 1.096726415 1.403828259
+upper 1.011576651 1.096726415 1.403829029
+shift 0 (43, 132, 6, 26)
+shift 2 (120, 293, 24, 91)
+shift 4 (262, 440, 74, 213)
+shift 8 (466, 475, 342, 456)
+factor 2 min, median, max 2 4 6
+factor 4 min, median, max 3 7 12
+factor 10 min, median, max 8 12 19
+factor 20 min, median, max 12 17 27
+factor 100 min, median, max 19 31 44
+factor 1000 min, median, max 27 47 61
+factor 10000 min, median, max 29 56 64
+All numerical statements checked above passed.
+Dimension constants, exact rotation witness and finite data verified.

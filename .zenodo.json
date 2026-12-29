@@ -1,0 +1,38 @@
+{
+  "title": "The Exact Price of Nested Linear Measurements",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Guimarães, Gabriel Magalhães Nunes",
+      "orcid": "0000-0001-6289-2233"
+    }
+  ],
+  "description": "<p>To estimate a known real quadratic form on the Euclidean unit ball, we can design a separate set of linear measurements for each budget or commit to one ordered list and use its prefixes. We determine the sharp worst-case ratio between these two strategies in each finite dimension. Both allow the optimal decoder at every budget. A discounted priority rule constructs a list of eigenvectors. A two-budget obstruction proves the matching lower bound against arbitrary real rotations. On individual forms, rotations first help in dimension four. We compute an exact example, characterize compatibility at two budgets, and transfer the ratio to local binary decisions.</p><p>In dimension d, let n be the ceiling of d/2. The sharp worst-case ratio is the positive solution C of the equation in which the sum, from k = 1 to n, of C raised to the power -k equals 1. This value is the same for eigenvector lists and unrestricted lists.</p><p>The numerical examples reuse 20 frozen rational classifiers and selected cases from Decision boundaries under linear compression (version 1.0.0). The 478 cases involve 37 distinct images from the Digits dataset distributed with scikit-learn, derived from the UCI Optical Recognition of Handwritten Digits dataset. The overlapping cases do not constitute an independent replication.</p>",
+  "keywords": [
+    "nested information",
+    "linear measurements",
+    "quadratic forms",
+    "optimal recovery",
+    "decision boundaries",
+    "reproducible research"
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25728913",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/gabrielguimaraessani/nested-measurements/tree/v1.0.0",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Preprint, version 1.0.0, 29 December 2026. English. License: CC-BY-4.0. Author ORCID: 0000-0001-6289-2233. Includes the 13-page manuscript, LaTeX source, figures, verification code and data. Prepared with AI assistance; the mathematical proofs await independent review."
+}

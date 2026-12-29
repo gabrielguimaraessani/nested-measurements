@@ -1,0 +1,2 @@
+Spectra 48619 prefix tests 884882 diagonal pencils 142505
+Four-dimensional and five-dimensional examples passed.

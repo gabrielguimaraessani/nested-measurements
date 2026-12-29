@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "Please cite this preprint when using the manuscript, code or data."
+type: "software"
+title: "The Exact Price of Nested Linear Measurements"
+version: "1.0.0"
+date-released: 2026-12-29
+authors:
+  - family-names: "Guimarães"
+    given-names: "Gabriel Magalhães Nunes"
+    orcid: "https://orcid.org/0000-0001-6289-2233"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/gabrielguimaraessani/nested-measurements"
+url: "https://github.com/gabrielguimaraessani/nested-measurements/tree/v1.0.0"
+keywords:
+  - "nested information"
+  - "linear measurements"
+  - "quadratic forms"
+  - "optimal recovery"
+  - "decision boundaries"
+  - "reproducible research"
+abstract: "To estimate a known real quadratic form on the Euclidean unit ball, we can design a separate set of linear measurements for each budget or commit to one ordered list and use its prefixes. We determine the sharp worst-case ratio between these two strategies in each finite dimension. Both allow the optimal decoder at every budget. A discounted priority rule constructs a list of eigenvectors. A two-budget obstruction proves the matching lower bound against arbitrary real rotations. On individual forms, rotations first help in dimension four. We compute an exact example, characterize compatibility at two budgets, and transfer the ratio to local binary decisions."
+preferred-citation:
+  type: "unpublished"
+  authors:
+    - family-names: "Guimarães"
+      given-names: "Gabriel Magalhães Nunes"
+      orcid: "https://orcid.org/0000-0001-6289-2233"
+  title: "The Exact Price of Nested Linear Measurements"
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  license: "CC-BY-4.0"
+  notes: "Preprint, version 1.0.0, 29 December 2026."
+  url: "https://github.com/gabrielguimaraessani/nested-measurements/tree/v1.0.0"
+references:
+  - type: "unpublished"
+    authors:
+      - family-names: "Guimarães"
+        given-names: "Gabriel Magalhães Nunes"
+        orcid: "https://orcid.org/0000-0001-6289-2233"
+    title: "Decision boundaries under linear compression"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25728913"
+  - type: "unpublished"
+    authors:
+      - family-names: "Foucart"
+        given-names: "S."
+    title: "Worst-Case-Optimal Estimation of a Quadratic Form by Quadratic Functionals of its Linear Observations"
+    url: "https://foucart.github.io/publi/OR_QuadraticQ_v3.pdf"

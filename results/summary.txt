@@ -1,0 +1,14 @@
+lower 1.011576651 1.096726415 1.403828259
+upper 1.011576651 1.096726415 1.403829029
+shift 0 (43, 132, 6, 26)
+shift 2 (120, 293, 24, 91)
+shift 4 (262, 440, 74, 213)
+shift 8 (466, 475, 342, 456)
+factor 2 min, median, max 2 4 6
+factor 4 min, median, max 3 7 12
+factor 10 min, median, max 8 12 19
+factor 20 min, median, max 12 17 27
+factor 100 min, median, max 19 31 44
+factor 1000 min, median, max 27 47 61
+factor 10000 min, median, max 29 56 64
+All numerical statements checked above passed.

@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,graphicx,xcolor}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{0F2940}
+\definecolor{teal}{HTML}{00786F}
+\definecolor{slate}{HTML}{455F70}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={The Exact Price of Nested Linear Measurements},
+pdfauthor={Gabriel Magalhães Nunes Guimarães},pdfsubject={Preprint, version 1.0.0, 29 December 2026. License: CC-BY-4.0}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}The exact price of nested linear measurements}
+\fancyhead[R]{\sffamily\small\color{teal}Optimal recovery}
+\fancyfoot[L]{\sffamily\small\color{slate}Preprint v1.0.0\quad / \quad 29 December 2026\quad / \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\fancypagestyle{firstpage}{\fancyhf{}%
+\fancyfoot[L]{\sffamily\small\color{slate}Preprint v1.0.0\quad / \quad 29 December 2026\quad / \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}%
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}%
+\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\pagehead}[2]{\clearpage{\sffamily\small\bfseries\color{teal}#1\par}{\sffamily\bfseries\color{ink}\fontsize{17}{20}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\minor}[1]{\par\medskip{\sffamily\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\highlight}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\im}[2]{\par\includegraphics[width=\linewidth]{figures/#1.pdf}\par{\small\color{slate}#2\par}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eigen}{R_{\mathrm{eig}}}
+\newcommand{\allf}{R_{\mathrm{all}}}
+\newcommand{\Id}{I}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\dd}{\delta}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\begin{document}
+\thispagestyle{firstpage}
+{\sffamily\bfseries\color{teal}OPTIMAL RECOVERY \quad / \quad PREPRINT\par}
+\vspace{3mm}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont The Exact Price of Nested\\Linear Measurements\par}
+\vspace{2mm}
+{\sffamily Gabriel Magalh\~aes Nunes Guimar\~aes\quad
+\href{https://orcid.org/0000-0001-6289-2233}{0000-0001-6289-2233}\par}
+{\sffamily\small\color{slate}Version 1.0.0\quad / \quad 29 December 2026\quad / \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}\par}
+
+\minor{Abstract}
+To estimate a known real quadratic form on the Euclidean unit ball, we can design a separate set of linear measurements for each budget or commit to one ordered list and use its prefixes. We determine the sharp worst-case ratio between these two strategies in each finite dimension. Both allow the optimal decoder at every budget. A discounted priority rule constructs a list of eigenvectors. A two-budget obstruction proves the matching lower bound against arbitrary real rotations. On individual forms, rotations first help in dimension four. We compute an exact example, characterize compatibility at two budgets, and transfer the ratio to local binary decisions.
+
+\highlight{\textbf{Main result.} In dimension $d$, let $n=\lceil d/2\rceil$. The worst price of a single list is the positive solution $C_n$ of
+\[
+                        \sum_{k=1}^n C_n^{-k}=1 .
+\]
+This value is the same for eigenvector lists and unrestricted lists. The list can depend on the form.}
+
+\im{factor}{\textbf{Figure 1.} Left, the sharp constant on successive dimension pairs. Right, the gap to two multiplied by $2^n$. Lines connect discrete values.}
+
+\minor{Relation to earlier work}
+Foucart \cite{foucart} studies optimal quadratic recovery from given linear observations. The earlier preprint \cite{earlier} obtains a uniform factor two for lists of eigendirections and gives a dynamic program for an individual spectrum. Here the observation directions themselves are design variables, the dimension is fixed and rotations are included in the lower bound. All proofs of the main theorem are given below.
+
+\pagehead{01 \quad / \quad PROBLEM}{One list for all budgets}
+Let $H=H^\top$ on $\RR^d$, $d\ge1$, and $Q(x)=x^\top Hx$. Each measurement is a noiseless scalar linear function of an input in the closed Euclidean unit ball. Its direction is fixed before the input is seen. A list of length $d$ gives nested kernels
+\[
+ \RR^d=K_0\supseteq K_1\supseteq\cdots\supseteq K_d,\qquad \codim K_m\le m .
+\]
+We can assume equality of codimensions. Indeed, complete the measured row spaces to nested spaces of dimensions $m$ in reverse order. This can only improve recovery. Conversely, any such complete flag can be implemented by adding one orthogonal direction at a time.
+
+\minor{Independent widths and prefixes}
+For a kernel $K$, define its width by
+\[
+ D(K)=\max_{\norm{x},\norm{y}\le1,\ x-y\in K}\{Q(x)-Q(y)\}.
+\]
+The minimum worst absolute recovery error is $D(K)/2$. On each set of inputs with the same measured values, the midpoint of the extreme values is optimal, and a maximizing pair gives a lower bound for any decoder.
+
+List the positive eigenvalues as $a_0\ge\cdots\ge a_{p-1}>0$ and the negative magnitudes as $b_0\ge\cdots\ge b_{q-1}>0$. Pad both lists with zeros. Section 2 proves that the independent optimum at budget $m$ is
+\[
+             d_m=\min_{\codim K\le m} D(K)=\min_{i+j=m}(a_i+b_j).               \tag{1}
+\]
+Write $R(H,\mathcal K)=\max_{0\le m\le d}D(K_m)/d_m$. Use $0/0=1$ and positive over zero equal to infinity. Denote the infimum over all lists by $\allf(H)$ and the minimum over orders of an orthonormal eigenbasis by $\eigen(H)$. A horizon $M$ truncates the maximum at $m=M$.
+
+\highlight{\textbf{Theorem 1.} For $n=\lceil d/2\rceil$, the full horizon satisfies
+\[
+ \max_{H=H^\top}\allf(H)=\max_{H=H^\top}\eigen(H)=C_n .
+\]
+Both equalities hold for every horizon $2n-2\le M\le d$. For a fixed nonzero matrix the upper bound can use $\lceil\operatorname{rank}(H)/2\rceil$ in place of $n$.}
+
+\minor{Scale of the result}
+The defining sum is strictly decreasing on $(0,\infty)$. We have $C_1=1$, $C_2=(1+\sqrt5)/2$, and $C_n=2-C_n^{-n}$. The sequence increases to two. Indeed $2-C_n\le C_2^{-n}$ for $n\ge2$, so $(2/C_n)^n\to1$. Consequently $2-C_n\sim 2^{-n}$. Equality of the worst factors permits strict improvement by rotations on particular forms, as shown in Section 5.
+
+\pagehead{02 \quad / \quad GEOMETRY}{A spectral interval for an arbitrary kernel}
+\textbf{Lemma 2.} The width $D(K)$ is the minimum of $u+v$ over $u,v\ge0$ with
+\[
+                 w^\top(H-uI)(H+vI)w\le0\qquad(w\in K).                       \tag{2}
+\]
+Call $[-v,u]$ an admissible interval. Setting $r=(u+v)/2$ and $c=(u-v)/2$, the condition is $|c|\le r$ and $\norm{(H-cI)w}\le r\norm{w}$ on $K$.
+
+\minor{Chord optimization}
+For a unit vector $w\in K$ set $z=w^\top Hw$, $A=|z|$ and $B=\norm{Hw-zw}$. A chord has endpoints $y+(t\pm s)w$, with $y\perp w$, $s\ge0$ and $\rho=|t|+s\le1$. For fixed $s,\rho$ maximize over the sign of $t$ and over $\norm{y}\le\sqrt{1-\rho^2}$. The largest absolute difference in direction $w$ is
+\[
+ L(w)=\max_{0\le s\le\rho\le1}4s\big[A(\rho-s)+B\sqrt{1-\rho^2}\big].
+\]
+If $A=B=0$ this is zero. Otherwise write $J=\sqrt{A^2+B^2}$. For fixed $s$ take $\rho=\max(s,A/J)$. The two pieces are $4s(J-As)$ for $s\le A/J$ and $4Bs\sqrt{1-s^2}$ thereafter. The respective unconstrained maxima occur at $J/(2A)$ when $A>0$ and at $1/\sqrt2$. Comparing with the common endpoint gives
+\[
+ L(w)=
+ \begin{cases}2B,&B\ge A,\\ (A^2+B^2)/A,&B<A.\end{cases}
+\]
+The inequality $L(w)\le 2r$ is equivalent to $B^2+(A-r)_+^2\le r^2$. The latter left side is $\min_{|c|\le r}\norm{(H-cI)w}^2$.
+
+\minor{A single center}
+Suppose $D(K)\le2r$. Minimize $F(c)=\max_{w\in K,\ \norm{w}=1}\norm{(H-cI)w}^2$ on $[-r,r]$. The cases $K=\{0\}$ and $r=0$ follow directly. At a minimizer, the active vectors form the unit sphere of the top eigenspace of the compression of $(H-cI)^2$ to $K$. The active derivatives $2(c-w^\top Hw)$ fill an interval, possibly a singleton, by the Rayleigh quotient. Compactness and the common quadratic remainder imply that the left and right derivatives of $F$ are the least and greatest active derivatives. Hence some active vector has zero derivative at an interior minimum, a nonnegative derivative at the left endpoint, or a nonpositive one at the right. The same $c$ minimizes its individual quadratic, so $F(c)\le r^2$. The converse follows by testing each chord. This proves Lemma 2.
+
+The exterior eigenvectors of an admissible interval span a space of dimension at most $\codim K$ by (2). Conversely, keeping only the eigenvectors inside the interval gives (2). Removing $i$ largest positive and $j$ largest negative magnitudes has width $a_i+b_j$. This proves (1).
+
+\pagehead{03 \quad / \quad CONSTRUCTION}{A priority rule for the upper bound}
+For $d\le2$, decreasing magnitude gives the independent optimum at every prefix. For $n\ge2$ put $C=C_n$, $\dd=C^{-1}$ and $S_k=1+\dd+\cdots+\dd^{k-1}$. We have
+\[
+ S_n=C,\qquad \dd S_{n-1}=C-1,\qquad
+ S_r/S_{r+1}\le C-1\quad(1\le r<n).                                              \tag{3}
+\]
+Indeed $S_r/(1+\dd S_r)$ increases to $S_{n-1}/S_n$ in this range. For a nonempty remaining list $x=(x_0,\ldots,x_{L-1})$ with $x_L=0$, use the scores
+\[
+ W(x)=\max_{1\le k\le L}\frac{x_0-\dd^k x_k}{S_k},\qquad
+ T(x)=\max\{W(x),x_0/C\}.                                                        \tag{4}
+\]
+An empty list has both scores zero. Delete the head of a list with greatest $T$ and break ties arbitrarily. Append the zero directions last. Each fraction in $W$ averages $x_t-\dd x_{t+1}$ with weights $\dd^t$ for $0\le t<k$. All suffix scores take $O(p^2+q^2)$ arithmetic operations and $O(p+q)$ storage.
+
+\minor{Two ways to control a deletion}
+Suppose $x$ wins against $y$. If $W(x)<x_0/C$, the term $k=L$ forces $L>n$. At most $2n$ terms remain in total, so the competing list has length at most $n-1$. If nonempty, $y_0/S_{n-1}\le W(y)\le x_0/C$. Thus $y_0\le(C-1)x_0$ also for the empty list. It follows that $Cx_0-x_1\ge y_0$.
+
+The same inequality holds if the next deletion comes from $y$. Only $W(x)\ge x_0/C$ needs checking. Set $\alpha=T(y)$. We have $W(x)\ge\alpha$ and the tail's $W$ is at most $\alpha$. If $x_0-\dd x_1<\alpha$, splitting off the first term makes every average in (4) strictly smaller than $\alpha$. Hence $Cx_0-x_1\ge C\alpha\ge y_0$.
+
+\minor{Comparison with any allocation}
+At state $(i,j)$ compare with $(i+r,j-r)$ where $1\le r\le\min(p-i,j)$. It suffices to show
+\[
+                          a_i-Ca_{i+r}\le Cb_{j-r}-b_j .                          \tag{5}
+\]
+Any excess beyond the actual number of one sign can be transferred to the other without raising cost. If a positive deletion followed the deletion of $b_{j-r}$ by this state, take the negative-to-positive switch at index $t\ge j-r$. Its positive head was at least $a_i$. Hence $Cb_{j-r}-b_j\ge Cb_t-b_{t+1}\ge a_i$.
+
+Otherwise the last $r$ deletions were negative, starting at $x_0=b_{j-r}$ against $y_0=a_i$, with $x_r=b_j$. The first deletion estimate proves (5) if the floor raised the score strictly. In the remaining case $W(x)\ge T(y)$.
+
+\pagehead{04 \quad / \quad SHARPNESS}{Why rotations cannot lower the worst case}
+We finish the construction. For $k\le r$ replace $x_k$ in (4) by $x_r$ and use
+$(x_0-\dd^k x_r)/S_k=(x_0-x_r)/S_k+(1-\dd)x_r$. For $k>r$ discard the tail term. This gives
+\[
+                        W(x)\le\max\{x_0-\dd x_r,\ x_0/S_{r+1}\}.
+\]
+If the first bound dominates, $Cx_0-x_r\ge CT(y)\ge y_0$. For the second, when $r<n$, (3) yields
+\[
+ y_0-Cy_r\le S_rW(y)\le S_r x_0/S_{r+1}\le(C-1)x_0\le Cx_0-x_r .
+\]
+If $r\ge n$ both lists would have at least $n$ terms. Hence $r=n$ and $x_r=0$, so the first bound dominates. This proves (5). Reversing the signs handles the other allocations. The proof uses only $p+q\le2n$ and gives the asserted rank refinement.
+
+\minor{The obstructing spectrum}
+For $n\ge2$, take $n$ eigenvalues equal to one and $n-1$ negative eigenvalues with magnitudes
+\[
+ b_j=\sum_{k=1}^{n-1-j} C^{-k}\quad(0\le j\le n-2).
+\]
+Append a zero in even dimension. Put $b_{-1}=1$ and $b_{n-1}=0$. Then $Cb_{j-1}=1+b_j$. At budgets $m=n-1+j$, $0\le j\le n-1$, the independent width is $d_m=b_{j-1}$. At the first such budget a positive eigenvector survives and we can measure all negative ones. At later budgets the best split measures all positive and then the largest negative magnitudes.
+
+\minor{A contradiction on one vector}
+Suppose a flag had factor strictly below $C$ on these budgets. Choose minimizing intervals $[-v_m,u_m]$ by Lemma 2. At $m=n-1$ the kernel meets the positive eigenspace and $u_m\ge1$. The last width is strictly below $C b_{n-2}=1$. Hence at some adjacent pair $u_m\ge1>u_{m+1}$. Put $b=b_j=d_{m+1}>0$. Both widths are below $Cd_m=1+b$.
+
+The positive eigenvectors and the negative ones of magnitudes at least $b$ span a space of dimension $m+2$. It contains a unit $w\in K_{m+1}\subseteq K_m$. Let $P,N$ be its positive and negative squared masses. Write $u,v$ for the earlier endpoints. Then $v<b$. Each negative contributes per unit mass at least $(b+u)(b-v)>(u-1)(1+v)$, the magnitude of the nonpositive contribution at $1$. By (2), $P>N$.
+
+For the later endpoints $u<1$, the positive contribution is $(1-u)(1+v)>0$. If $v<b$ every contribution is positive. Otherwise every negative contribution is at least $-(u+v)(v-b)>-(1-u)(1+v)$. Thus $N>P$. This contradiction completes Theorem 1, using only budgets through $2n-2$.\hfill$\square$
+
+\pagehead{05 \quad / \quad ROTATIONS}{The first strict separation}
+\textbf{Proposition 3.} Dimension four is the first in which $\allf(H)<\eigen(H)$ is possible. For $H=\diag(1,-2,-2,-3/2)$,
+\[
+              \allf(H)=R=\frac{1+3\sqrt{57}}{16}=1.4780939566\ldots,
+              \qquad \eigen(H)=3/2 .
+\]
+
+\minor{Why dimensions up to three give equality}
+Decreasing magnitude suffices for semidefinite matrices and for rank at most two. For the remaining case, reverse signs if needed to get $a,-b,-c$ with $b\ge c>0$ and $a>0$. Then $d_1=\min(b,a+c)$ and $d_2=\min(a,c)$. For $c\le a$ retain $-c$ last, choosing the better first step. For $a<c$ and $a+c\le b$ measure both negatives first. Otherwise $a<c$ and $b<a+c$. The best eigenvector factor is $\min\{(a+c)/b,c/a\}$. A strict improvement requires $D(K_1)<a+c$ and $D(K_2)<c$. Hence $u_1<a$ since $v_1<c$ would exclude both negatives. Also $u_2\ge a$ since $v_2<c$ and one eigenvalue must be inside. Apply the two mass inequalities of Section 4 in reverse order to any unit vector in $K_2$, scaling all endpoints and eigenvalues by $1/a$ and taking $c/a$ as the threshold. They force both $N>P$ and $P>N$.
+
+\minor{A sharp four-dimensional witness}
+The three nontrivial independent widths are $2,2,1$. Taking a negative eigenvector first leaves width $3$. Taking the positive first leaves final magnitude at least $3/2$, with equality attainable by taking both $-2$ directions next. Set $q=3/2$. Since $8R^2-R-16=0$,
+\[
+              x_*=\frac{3(3-2R)}{(q+2R-2)(2-q)}=\frac{R-1}{q(q+R)}.
+\]
+Use $w=e_1+\sqrt{x_*}\,e_4$ and kernels $\langle w,e_2,e_3\rangle$, $\langle w,e_3\rangle$, $\langle w\rangle$. The intervals $[-2,2R-2]$ at the first two and $[0,R]$ at the third satisfy (2), with equality at $w$.
+
+For a strict improvement enlarge the first and last intervals symmetrically to widths $2R,R$. Then (2) is strict on every nonzero vector. For the first, $v\ge2$ by intersection with the $-2$ eigenspace. At the last, $R<q$ forces every nonzero $z\in K_3$ to have a positive component. Put $x=\sum_{i=2}^4 z_i^2/z_1^2$. At both budgets the smallest contribution from a negative eigenvalue occurs at $-q$, since $2q+u-v>0$. Thus
+\[
+ x>\frac{(1-2R+v)(1+v)}{(q+2R-v)(v-q)}\ge x_*
+ \quad\text{at budget 1},\qquad
+ x<\frac{(R-1-v)(1+v)}{(q+R-v)(q-v)}\le x_*
+ \quad\text{at budget 3}.
+\]
+Here $v$ is specific to each interval. The first ratio increases for $v\ge2$ by factoring off $(1-2R+v)/(v-q)$ and using $2R>1+q$. For the last, $u>1$ and $0\le v<R-1$. The logarithmic derivative with respect to $u$ at $u+v=R$ has the sign of $(q-v)(1+v)-(u-1)(q+u)\ge0$, since the first product is at least $3/2$ and the second at most $3/2$. This proves the contradiction.
+
+\pagehead{06 \quad / \quad COMPATIBILITY}{When two prescribed prefixes can coexist}
+Fix budgets $i<j$ and intervals as in (2). Write $U,V$ for the diagonal entries of the respective forms in an eigenbasis, identifying each vector with a diagonal matrix. Let $N_+(U)$ count strictly positive entries.
+
+\textbf{Proposition 4.} Nested kernels of codimensions $i,j$ with these intervals exist exactly when
+\[
+                 N_+(U)\le i,\qquad
+                 \max_{0\le t\le1}N_+((1-t)U+tV)\le j.                         \tag{6}
+\]
+For strict negativity on nonzero vectors replace both counts by counts of nonnegative entries. For prescribed widths and free centers take existence over both center intervals.
+
+\minor{Constructing the later kernel}
+Necessity follows by restriction to the appropriate kernels. To prove sufficiency, keep the coordinates nonpositive for both forms, and discard those positive for both. For the remaining indices $p$ with $U_p>0\ge V_p$ and $s$ with $U_s\le0<V_s$, set
+\[
+              \alpha_p=\frac{U_p}{U_p-V_p},\qquad
+              \beta_s=\frac{-U_s}{V_s-U_s}.
+\]
+One pair gives a common nonpositive line precisely if $\alpha_p\le\beta_s$. Indeed the vector $e_p+\sqrt{x}\,e_s$ must satisfy $U_p+xU_s\le0$ and $V_p+xV_s\le0$. These constraints overlap exactly under the displayed ordering, including the cases with a zero entry.
+
+The maximum number of disjoint pairs is
+\[
+     \min_{0\le t\le1}\big(\#\{p:\alpha_p\le t\}+\#\{s:\beta_s\ge t\}\big).
+\]
+Every pair contributes at least one to each cut. Conversely, scan all breakpoints in increasing order, opening an available $p$ at $\alpha_p$ and matching each $\beta_s$ to an available $p$ if possible. Open before matching at a tie. The number of unmatched $s$ is the largest excess of arrivals of $s$ over openings in a processed prefix, including the empty one. Taking a cut immediately after a maximizing prefix gives the formula, as $\beta_s<1$ and $\alpha_p>0$. Disjoint supports therefore realize the least nonpositive count over the pencil. Keep any $d-j$ dimensions.
+
+\minor{Extending to the earlier kernel}
+Projection of the later kernel onto the nonpositive part of $U$ is injective. Its positive part is a linear map of the projected coordinates with squared $U_+$ norm bounded by their squared $(-U)_+$ seminorm. After weighting, this map factors through $(-U)_+^{1/2}$ as a contraction. Extend by zero on the orthogonal complement of its image domain and undo the invertible positive weight. The resulting graph has dimension $d-N_+(U)\ge d-i$ and contains the later kernel. Restrict to dimension $d-i$ while preserving that inclusion.
+
+For strict negativity, compactness allows adding $\epsilon I$ to both forms for some $\epsilon>0$. Indeed the $(j+1)$st largest pencil entry stays strictly below zero if $j<d$, and the earlier count gives the corresponding margin for $U$. Apply the closed version after the shift. Necessity again follows by dimension.
+
+\pagehead{07 \quad / \quad LIMITS}{Multiple intervals and shorter horizons}
+\minor{A common subspace}
+For any finite nonempty set of intervals containing zero put $F_t(z)=(z-u_t)(z+v_t)$. A single $k$-dimensional subspace with all $F_t(H)$ nonpositive exists exactly when every convex combination of two of the forms has at least $k$ nonpositive eigenvalues, allowing repeated forms. Necessity follows by restriction.
+
+Keep the $h$ eigenvectors in the intersection of the intervals. If $h<k$, set $r=k-h$. List the remaining positive eigenvalues in increasing order $p_1\le\cdots$ and the remaining negative magnitudes $q_1\le\cdots$. Each list has at least $r$ entries by testing intervals that minimize $v_t$ and $u_t$ respectively. For $\ell=1,\ldots,r$ use a vector on the coordinates $p_\ell,-q_{r+1-\ell}$ with squared masses $s,1-s$. Each $F_t$ allows a closed subinterval of $[0,1]$. If one is empty, its form is positive on both coordinates. Otherwise an empty intersection requires a disjoint pair. Their endpoint values can be written as $(a,-b),(-c,e)$ with $a,e>0$, $b,c\ge0$, and $ae>bc$. Weight the first form strictly between $c/(a+c)$ and $e/(b+e)$ to get positivity on both coordinates.
+
+The resulting monic quadratic has nonpositive constant term. Its positivity persists on both exterior rays, leaving at most $h+(\ell-1)+(r-\ell)=k-1$ nonpositive eigenvalues, a contradiction. Thus each pair permits a common vector, and the disjoint supports give the desired subspace.
+
+\minor{A failure of nested compatibility}
+For $H=\diag(1,2,-1,-2,-3)$ prescribe intervals $[-4,1/2],[-1/2,4],[-1,1]$ at budgets $2,3,4$ respectively. Their forms are
+\[
+ U=H^2+\tfrac72H-2I,\qquad V=H^2-\tfrac72H-2I,\qquad W=H^2-I .
+\]
+$U$ excludes exactly two eigenvalues. A common nonpositive plane for $U,V$ is spanned by $e_1+e_4/\sqrt2,\ e_3+e_2/\sqrt2$. The line of $e_1+e_3$ works for all three. By the extension argument every pair of budgets is feasible.
+
+Yet every plane for $U,V$ projects bijectively to $E=\langle e_1,e_3\rangle$ because $(U+V)/2$ is positive on $E^\perp$. A vector projecting to $e_1$ has outside squared mass at most $1/2$ by this average. Since $U_1=5/2$ and the exterior minimum $-5$ occurs only at $e_4$, its outside part is $\pm e_4/\sqrt2$. Similarly a lift of $e_3$ requires $\pm e_2/\sqrt2$. The plane misses $E$ except at zero, whereas $W$ requires the last line in $E$. This example fixes the centers.
+
+\minor{Truncation}
+For $1\le M<d$ the worst factor lies between $C_{\lfloor M/2\rfloor+1}$ and $C_{\min(M,\lceil d/2\rceil)}$. Pad the lower example of Section 4 by zeros. For the upper bound replace the lists by $(a_i-a_M)_+,(b_j-b_M)_+$, leaving at most $2M$ terms. Through $M$, adding $a_M+b_M$ back to every cost and optimum preserves the bound. Fill unused steps arbitrarily after exhaustion.
+
+\pagehead{08 \quad / \quad DECISIONS}{A local binary interpretation of the price}
+Let $g(x,s)$ be a real $C^4$ contrast near zero with $g(0)=0$ and $Dg(0)[x,s]=\gamma s$, $\gamma>0$. Suppose the tangent quadratic $Q(x)=\tfrac12 D^2g(0)[x,x]$ is nonsingular in the reduced input space. Here $x\in\RR^d$ is identified with $(x,0)$ in derivatives and $\nu$ is the unit normal. For $\norm{x}\le1$ and $s=O(h^2)$ write
+\[
+ g(hx,s)=\gamma s+h^2 Q(x)+h\gamma s\,q(x)+h^3 P(x)+O(h^4),
+\]
+where $q(x)=\gamma^{-1}D^2g(0)[x,\nu]$ and $P(x)=\tfrac16 D^3g(0)[x,x,x]$.
+
+On the radius $h$ ball a wrong sign costs $|g|$. Correct signs and ties cost zero. Let $L_m(h)$ be the infimum worst loss using at most $m+1$ scalar affine measurements with arbitrary deterministic decoding. Let $U(h)$ be the infimum of the maximum ratio to $L_m(h)$ over the prefixes $m=0,\ldots,d-1$ of one ordered list, allowing different decoders. A list can depend on $h$. Write $U=\allf(H)$. The final, exact observation can always be appended.
+
+\highlight{\textbf{Proposition 5.} For these budgets, $L_m(h)=h^2d_m/2+O(h^3)$ and $U(h)=U+O(h)$. If the spectrum is simple, the independent remainder improves to $O(h^4)$. If also an eigenvector order attains $U$ with a unique worst prefix, then $U(h)=U+O(h^2)$.}
+
+\minor{Lower estimate for tilted kernels}
+All constants may depend on the contrast. Measuring $s$ gives loss $O(h^2)$ at every prefix. For a competing list with this bound, test the two antipodes in each unit kernel direction. Its normal component must be $O(h)$ since the linear term otherwise forces a larger wrong margin. Thus the kernel projects injectively onto a tangent kernel $K$ of codimension at most $m$. The normal component is a linear form $\ell$ on $K$ of norm $O(h)$. Projected kernels stay nested.
+
+Take $x,y$ maximizing $D(K)$, and set $A=Q(x)-Q(y)$, $T=P-Qq$, $a=(q(x)+q(y))/2$,
+\[
+                 B=\gamma\ell(x-y)/h+h(T(x)-T(y)).
+\]
+Use tangent points $\sigma hx,\sigma hy$ for $\sigma=\pm1$, with normal difference $\sigma h\ell(x-y)$. Up to $O(h^4)$ the first score is $(1+\sigma hq(x))(\gamma s+h^2Q(x)+\sigma h^3T(x))$, and similarly for the second. Translate both heights equally to balance the first score against the negative second. The resulting common margin is
+\[
+                  \tfrac12 h^2(A+\sigma B)(1+\sigma ha)+O(h^4).                \tag{7}
+\]
+Indeed balancing multiplies the unweighted difference by the product of the two positive weights divided by their sum. Both heights are uniformly $O(h^2)$. Replacing $h$ in the pair by $h(1-Mh^2)$ for a sufficiently large fixed $M$ keeps both points inside the ball and changes (7) by $O(h^4)$.
+
+\pagehead{09 \quad / \quad DECISIONS}{A single tilt at the worst prefix}
+The larger expression in (7), in units $h^2/2$ and up to $O(h^2)$, is
+\[
+ A+haB+|B+haA|\ \ge\ A+(1-h|a|)|B+haA|-h^2a^2 A .
+\]
+Since the indistinguishable points require opposite signs for the chosen orientation when $h$ is small, the worst loss is at least $h^2 D(K)/2-O(h^4)$ uniformly for competitive kernels. By (1), $D(K)\ge d_m>0$. This proves the lower estimate for independent budgets. For any list one projected prefix satisfies $D(K)\ge U d_m$ by definition. Lists with bounded competitive ratio have loss $O(h^2)$ at every prefix, so the same argument applies to them.
+
+\minor{Leading upper estimates}
+Observe $s$ and tangent measurements realizing the prescribed kernel. Estimate $Q$ by the midpoint of its range on the tangent fiber in the radius $h$ tangent ball. Use the sign of the estimate plus $\gamma s$. A mistake forces $s=O(h^2)$, since both scores are $\gamma s+O(h^2)$. The error on such points is at most $h^2D(K)/2+O(h^3)$. The bound is uniform in $K$. Optimizing gives the two leading claims after division by positive independent losses.
+
+\minor{An explicit second-order refinement}
+Now let the spectrum be simple. Fix an eigenvector prefix, decompose $x=y+z$ into measured and unmeasured coordinates, and let $\lambda,-\mu$ be the extreme unmeasured eigenvalues after adjoining zero. Put $c=(\lambda-\mu)/2$ and $D=\lambda+\mu>0$. Choose a linear form $b$ by prescribing $b(e)=P(e)-c q(e)$ on a unit eigenvector at each nonzero unmeasured endpoint and setting it to zero on their orthogonal complement. Use first observation $s+h^2 b(hx)/\gamma$ and predict the sign of
+\[
+       \gamma s+h^3 b(x)+h^2[Q(y)+c(1-\norm{y}^2)].
+\]
+The listed tangent coordinates determine $y$. At a mistake the true margin is bounded by the absolute true score at the predicted zero height, by monotonicity in $s$. This argument uses the local contrast also just outside the ball. Dividing that score by $h^2$ gives
+\[
+ Q(z)-c(1-\norm{y}^2)+h\{P(x)-b(x)-[Q(y)+c(1-\norm y^2)]q(x)\}+O(h^2).
+\]
+The leading term has maximum $D/2$ and minimum $-D/2$. For the upper endpoint the deficit equals
+\[
+ \tfrac D2\norm{y}^2+\lambda(1-\norm{x}^2)+z^\top(\lambda I-H)z .
+\]
+This controls squared distance to the extremizers, by simplicity and the finite spectral gap. They are the two signed endpoint vectors for $\lambda>0$, or zero for $\lambda=0$ by nonsingularity. The lower endpoint is analogous. The term in braces vanishes on both extremal sets and is Lipschitz. Maximizing $-a_0 t^2+O(ht)$ for distance $t$ and $a_0>0$ costs $O(h^2)$. This proves the refined independent estimate. Use the tilt from the unique worst prefix for the entire list. The other prefixes have a fixed ratio gap absorbing their $O(h)$ relative error. The reflected lower estimate proves the matching claim.\hfill$\square$
+
+\pagehead{10 \quad / \quad FINITE EVIDENCE}{From the four-dimensional witness to 478 spectra}
+\im{rotation}{\textbf{Figure 2.} Left, the constraints in Proposition 3 meet at the optimal ratio. Right, the certified upper endpoints of $\allf(H)-1$ for the selected spectra. They are within $10^{-6}$ of the corresponding exact values.}
+
+\minor{What was measured}
+The application reuses 20 frozen rational classifiers and selected model, image and box combinations from \cite{earlier}. Each network has 64 inputs and 10 outputs. The hidden widths are 32, 48, 64, 96 or 128. The 478 cases involve 37 distinct Digits images. These overlapping cases describe specific local problems. Each crossing may have a different list. Training histories are unavailable and the sample gives no population frequency.
+
+We locate a regular tie in each case. A certified perturbation bound gives disjoint intervals for the nonzero eigenvalues of the tangential half Hessian. The dimension available for logits is at most $k$, the smaller of the hidden width and 64. The normal also belongs to this space, so the $k-1$ certified nonzero tangent eigenvalues account for all possible ones. Restriction to the input span preserves the local problem on a centered ball, since orthogonal projection maps it onto its section.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Tangent rank & Cases & Positive-width budgets & Final exact count\\
+\midrule
+31 &112&3,472&32\\
+47 &97&4,559&48\\
+63 &269&16,947&64\\
+\midrule
+Total&478&24,978&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\highlight{Every case admits an optimal eigenvector list with one worst prefix. Excluding strict improvement by rotations gives premiums from $1.16\%$ to $40.38\%$, with median $9.67\%$. Proposition 5 gives $U(h)=U+O(h^2)$ separately at each true crossing.}
+
+The independent budget counts in \cite{earlier} serve as a baseline. The additional information here is the enclosure of the complete-list price and its optimality over real rotations. The comparison is between information budgets. Run times, storage and test accuracy are different quantities.
+
+\pagehead{11 \quad / \quad CERTIFICATION}{How the exclusion and the replay work}
+\minor{An eigenvector upper bound and a candidate obstruction}
+For a split $(i,j)$ at $m=i+j$ write $w_{ij}=a_i+b_j$. As in \cite{earlier}, a path takes one step of either sign. Its optimal worst ratio to state $(i,j)$ satisfies
+\[
+ B_{ij}=\max\{w_{ij}/d_m,\ \min(B_{i-1,j},B_{i,j-1})\}
+\]
+with $B_{00}=1$ and absent predecessors ignored. This follows by the last step. When eigenvalues have error at most $\epsilon$, use $(w_{ij}\pm2\epsilon)/(d_m\mp2\epsilon)$ with the nominal widths and floor one on the positive-width range. Running both recursions gives bounds $L_*,U_*$ for $\eigen(H)$. Each case has exactly one state with ratio enclosure meeting $[L_*,U_*]$. A constructed path through it has other ratios strictly below $L_*$. This pins the worst state of the optimal eigenvector list.
+
+\minor{Excluding a better rotated list}
+A strict improvement would permit enlarging each interval at fixed center to radius $r_m=\eigen(H)d_m/2$, making (2) strictly negative on the kernel. Some split $(i,j)$ must satisfy $w_{ij}<2r_m$ with center in $[a_i-r_m,r_m-b_j]$, since at most $m$ eigenvalues lie outside the open interval. The pinned state is therefore forbidden. Use outward endpoint bounds for the surviving states.
+
+For each pair of consecutive budgets and each pair of center intervals, bound each diagonal entry below by the squared distance between the eigenvalue enclosure and the center interval minus the squared upper radius. If any convex combination of these lower bounds has more nonnegative entries than the later budget, the pair is impossible by (6). Check all scalar breakpoints including simultaneous ties. Subdivide the center rectangle when necessary. Preserve any undecided edge. Forward reachability through the remaining states fails for 386 cases without subdivision, 80 at depth two and 12 at depth four. A surviving path alone would be inconclusive.
+
+\minor{Finite arithmetic and limitations}
+The separate finite grids check 48,619 spectra of lengths one through nine with two tie rules, for 884,882 prefix comparisons, and 142,505 diagonal pencils. The ordering uses a dyadic upper approximation within $2^{-42}$ of $C_n$. A second script independently encloses the first 24 constants within $2^{-56}$. These tests verify implementations on finite inputs. Theorem 1 and the real-rotation obstruction are analytic.
+
+Open questions include sharp constants for all short horizons and a practical complete test for several fixed widths with freely moving centers. The five-dimensional example concerns prescribed intervals only.
+
+\pagehead{A \quad / \quad REPRODUCIBILITY}{Proof dependencies and records}
+\minor{Replaying the computations}
+Run \texttt{sh VERIFY.sh} in the archive root for the exact finite grids and checks of the stored tables. Run \texttt{sh VERIFY.sh --full} with the pinned numerical environment to regenerate proposals, enclosures and paths. See \texttt{NUMERICS.md} for the dyadic conventions, the alignment of the normal, the derivative bounds and the exact checks made after obtaining the binary proposals. The finite-radius threshold table is retained for cross-checking. No entry of that table is needed in the proof of Theorem 1.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.41\linewidth}p{.53\linewidth}@{}}
+\toprule
+Source & Scope\\
+\midrule
+\texttt{checks/sharp.py} & Root brackets, lower witnesses and Proposition 3\\
+\texttt{checks/flags.py} & Priority rule, pencil counts and finite examples\\
+\texttt{checks/propose.py}, \texttt{centers.py} & Candidate frames, regular crossings and derivatives\\
+\texttt{checks/paths.py} & Eigenvector paths and interval exclusions\\
+\texttt{checks/bounds.py}, \texttt{summary.py} & Supplemental finite-radius tables and aggregates\\
+\texttt{plot.py} & Both figures, using the archived results\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\minor{Scope and provenance}
+The finite data use real interpretations of the stored dyadic parameters. The tangent estimates refer to the exact nearby crossing. Corrected dyadic centers used for the separate finite-radius checks can differ from it by up to $2^{-80}$. Neither the finite data nor the local theorems establish generalization to an unrelated network.
+
+The findings consolidate prior working notes on rotated flags and on local loss. The dimension-free eigenvector result and dynamic program are credited to \cite{earlier}. Section 5 restores the exact four-dimensional optimum from the earlier working notes. The neural examples use a related family of teachers and shared data. They do not constitute an independent replication. This manuscript was assembled with AI assistance and awaits independent mathematical review. No historical priority is claimed.
+
+\begingroup
+\renewcommand{\refname}{\sffamily\large\color{ink}References}
+\small
+\begin{thebibliography}{9}
+\bibitem{earlier}
+G.~M.~N. Guimar\~aes. \emph{Decision boundaries under linear compression}.
+Version 1.0.0, 2026. \href{https://doi.org/10.5281/zenodo.25728913}{doi:10.5281/zenodo.25728913}.
+See especially Theorems 1 and 2 and the numerical methods on pp.~6--8.
+\bibitem{foucart}
+S. Foucart.
+\emph{Worst-Case-Optimal Estimation of a Quadratic Form by Quadratic Functionals of its Linear Observations}.
+\href{https://foucart.github.io/publi/OR_QuadraticQ_v3.pdf}{Author manuscript}.
+\end{thebibliography}
+\endgroup
+\end{document}

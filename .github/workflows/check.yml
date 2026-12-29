@@ -1,0 +1,61 @@
+name: Verify preprint and certificates
+"on":
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the distributed files
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PDF tools and LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Verify exact examples and archived data
+        run: sh VERIFY.sh
+      - name: Check the preprint PDF
+        run: |
+          pdfinfo main.pdf > "$RUNNER_TEMP/info.txt"
+          cat "$RUNNER_TEMP/info.txt"
+          grep -F 'The Exact Price of Nested Linear Measurements' "$RUNNER_TEMP/info.txt"
+          grep -F 'Gabriel Magalhães Nunes Guimarães' "$RUNNER_TEMP/info.txt"
+          test "$(awk '/^Pages:/ {print $2}' "$RUNNER_TEMP/info.txt")" = "13"
+          pdftotext main.pdf "$RUNNER_TEMP/distributed.txt"
+          grep -F 'CC-BY-4.0' "$RUNNER_TEMP/distributed.txt"
+          if grep -Ei 'internal research draft|working draft' "$RUNNER_TEMP/distributed.txt"; then exit 1; fi
+      - name: Rebuild the figures and the preprint in a separate copy
+        run: |
+          rm -rf "$RUNNER_TEMP/rebuild"
+          cp -a . "$RUNNER_TEMP/rebuild"
+          cd "$RUNNER_TEMP/rebuild"
+          python -B plot.py
+          sh BUILD.sh
+          test "$(pdfinfo main.pdf | awk '/^Pages:/ {print $2}')" = "13"
+          pdftotext -layout main.pdf "$RUNNER_TEMP/rebuilt.txt"
+          pdftotext -layout "$GITHUB_WORKSPACE/main.pdf" "$RUNNER_TEMP/original.txt"
+          diff -u "$RUNNER_TEMP/original.txt" "$RUNNER_TEMP/rebuilt.txt"
+      - name: Confirm the checks left tracked files unchanged
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
